@@ -1,0 +1,64 @@
+{
+	"name": "@ingram-tech/safe-fetch",
+	"version": "1.0.0",
+	"description": "fetch for URLs you did not choose: SSRF-safe, DNS-pinned, redirect-revalidated. Bun and Node.",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ingram-technologies/safe-fetch.git"
+	},
+	"homepage": "https://github.com/ingram-technologies/safe-fetch#readme",
+	"bugs": "https://github.com/ingram-technologies/safe-fetch/issues",
+	"keywords": [
+		"fetch",
+		"ssrf",
+		"security",
+		"dns-rebinding",
+		"egress",
+		"webhook",
+		"bun"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"sideEffects": false,
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"type-check": "tsc -p tsconfig.json --noEmit",
+		"test": "vitest run",
+		"lint": "oxlint",
+		"format": "oxfmt --write .",
+		"check": "oxlint && oxfmt --check .",
+		"ci": "bun run check && bun run build && bun run type-check && bun run test"
+	},
+	"peerDependencies": {
+		"undici": ">=6"
+	},
+	"peerDependenciesMeta": {
+		"undici": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/node": "^26.2.0",
+		"oxfmt": "^0.63.0",
+		"oxlint": "^1.78.0",
+		"typescript": "^7.0.2",
+		"undici": "^7.0.0",
+		"vitest": "^4.1.10"
+	},
+	"packageManager": "bun@1.3.14",
+	"engines": {
+		"node": ">=20"
+	}
+}

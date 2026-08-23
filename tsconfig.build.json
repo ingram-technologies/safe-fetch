@@ -1,0 +1,6 @@
+{
+	// Build config: `dist` must not carry tests. Type-checking uses
+	// `tsconfig.json`, which includes them.
+	"extends": "./tsconfig.json",
+	"exclude": ["node_modules", "dist", "**/*.test.ts"]
+}

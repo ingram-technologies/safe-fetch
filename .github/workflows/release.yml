@@ -1,0 +1,34 @@
+name: Release
+
+# Publishes to npm when a `v*` tag is pushed, via OIDC trusted publishing
+# (`id-token: write` + the trusted-publisher config on npmjs.com for this package).
+# Cut a release with: bump `version` in package.json, add a CHANGELOG entry,
+# commit, `git tag v<version>`, `git push --tags`.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: bun install --frozen-lockfile
+      - run: bun run ci
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          [ "v$version" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} != v$version"; exit 1; }
+      - run: npm publish --provenance --access public
